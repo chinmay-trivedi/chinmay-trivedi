@@ -23,7 +23,7 @@ I design and lead delivery of cloud-native .NET systems, and for the last while 
 | Project | What it demonstrates |
 |---|---|
 | [CleanArchitectureTemplate](https://github.com/chinmay-trivedi/CleanArchitectureTemplate) | Clean Architecture layering for .NET apps |
-| [SerilogExamples](https://github.com/chinmay-trivedi/SeriLogExamples) | Structured logging across different .NET project types |
+| [SerilogExamples](https://github.com/chinmay-trivedi/SeriLogExamples) | Structured logging across .NET project types, with CI, xUnit tests and a Seq docker-compose |
 | [BlazorAppWithNet8](https://github.com/chinmay-trivedi/BlazorAppWithNet8) | The newer .NET 8 Blazor model with shared libraries |
 | [or-tools-playground](https://github.com/chinmay-trivedi/or-tools-playground) | Experiments with Google OR-Tools |
 
@@ -34,6 +34,8 @@ C# · ASP.NET Core · Blazor · Aspire · EF Core · Azure · AWS · Docker · K
 ## Currently
 
 🔭 Exploring AI integration in .NET applications
+
+🏅 GitHub achievements: Pull Shark, Pair Extraordinaire
 
 
 <p align="center">
