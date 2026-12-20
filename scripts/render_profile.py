@@ -29,7 +29,7 @@ def hero(t):
 def button(t, label, width):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="40" viewBox="0 0 {width} 40" role="img" aria-label="{label}">
 <rect x="0.5" y="0.5" width="{width-1}" height="39" rx="8" fill="{t['bg']}" stroke="{t['line']}"/>
-<text x="{width/2}" y="25" text-anchor="middle" font-family="{FONT}" font-size="15" font-weight="600" fill="{t['accent']}">{label}</text>
+<text x="{width/2}" y="25" text-anchor="middle" font-family="{FONT}" font-size="17" font-weight="600" fill="{t['accent']}">{label}</text>
 </svg>
 """
 
@@ -37,13 +37,13 @@ def button(t, label, width):
 def metrics(t, stats):
     w = 1200 / len(stats)
     cells = "".join(
-        f'<text x="{w*i+w/2}" y="62" text-anchor="middle" font-family="{FONT}" font-size="38" font-weight="700" fill="{t["fg"]}">{v}</text>'
-        f'<text x="{w*i+w/2}" y="92" text-anchor="middle" font-family="{FONT}" font-size="15" fill="{t["muted"]}">{k}</text>'
+        f'<text x="{w*i+w/2}" y="66" text-anchor="middle" font-family="{FONT}" font-size="52" font-weight="700" fill="{t["fg"]}">{v}</text>'
+        f'<text x="{w*i+w/2}" y="100" text-anchor="middle" font-family="{FONT}" font-size="24" fill="{t["muted"]}">{k}</text>'
         for i, (v, k) in enumerate(stats)
     )
     label = ", ".join(f"{v} {k}" for v, k in stats)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" role="img" aria-label="{label}">
-<rect width="1200" height="120" rx="12" fill="{t['bg']}" stroke="{t['line']}"/>{cells}
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 130" role="img" aria-label="{label}">
+<rect width="1200" height="130" rx="12" fill="{t['bg']}" stroke="{t['line']}"/>{cells}
 </svg>
 """
 
