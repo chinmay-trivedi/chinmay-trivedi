@@ -13,9 +13,9 @@
 I design and lead delivery of cloud-native .NET systems, and for the last while I've been working out where AI genuinely fits into them. 15+ years in, I still learn most by building small, honest reference projects.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics-dark-9e269aac.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/metrics-light-d4992e92.svg">
-  <img src="./assets/metrics-light-d4992e92.svg" alt="15+ years in .NET, 11 public repos, 26 merged PRs and 2 stars on SeriLogExamples" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics-dark-7f76f595.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/metrics-light-d1e02f21.svg">
+  <img src="./assets/metrics-light-d1e02f21.svg" alt="15+ years in .NET, 11 public repos, 14 merged PRs on SeriLogExamples, 2 stars on SeriLogExamples" width="100%">
 </picture>
 
 <p align="center">
@@ -37,7 +37,7 @@ I design and lead delivery of cloud-native .NET systems, and for the last while 
 <tr>
 <td width="50%" valign="top">
 <sub>STRUCTURED LOGGING</sub>
-<h3><a href="https://github.com/chinmay-trivedi/SeriLogExamples">SerilogExamples</a></h3>
+<h3><a href="https://github.com/chinmay-trivedi/SeriLogExamples">SeriLogExamples</a></h3>
 <p>Serilog across console apps, Web APIs, EF Core and .NET Framework, with File, SQL Server, Seq, Event Log and email sinks. Has CI, xUnit tests, CodeQL and a Seq docker-compose.</p>
 </td>
 <td width="50%" valign="top">
