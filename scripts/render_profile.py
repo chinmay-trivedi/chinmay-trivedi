@@ -1,5 +1,5 @@
 """Render assets/*.svg from live GitHub data. README.md is hand-edited; run: python scripts/render_profile.py"""
-import json, subprocess
+import hashlib, json, re, subprocess
 from pathlib import Path
 
 USER, REPO = "chinmay-trivedi", "SeriLogExamples"
@@ -49,6 +49,17 @@ def metrics(t, stats):
 """
 
 
+def write(name, theme, svg):
+    """Hashed filename so GitHub's image cache can never serve a stale asset; README refs are rewritten to match."""
+    digest = hashlib.sha256(svg.encode()).hexdigest()[:8]
+    for old in OUT.glob(f"{name}-{theme}*.svg"):
+        old.unlink()
+    (OUT / f"{name}-{theme}-{digest}.svg").write_text(svg, encoding="utf-8")
+    readme = OUT.parent / "README.md"
+    text = readme.read_text(encoding="utf-8")
+    readme.write_text(re.sub(rf"\./assets/{name}-{theme}(-[0-9a-f]{{8}})?\.svg", f"./assets/{name}-{theme}-{digest}.svg", text), encoding="utf-8", newline="")
+
+
 def main():
     user = gh(f"users/{USER}")
     repo = gh(f"repos/{USER}/{REPO}")
@@ -56,10 +67,10 @@ def main():
     stats = [("15+", "years in .NET", ""), (str(user["public_repos"]), "public repos", ""), (str(merged), "merged PRs", REPO), (str(repo["stargazers_count"]), "stars", REPO)]
     OUT.mkdir(exist_ok=True)
     for name, t in THEMES.items():
-        (OUT / f"hero-{name}.svg").write_text(hero(t), encoding="utf-8")
-        (OUT / f"metrics-{name}.svg").write_text(metrics(t, stats), encoding="utf-8")
-        (OUT / f"linkedin-{name}.svg").write_text(button(t, "LinkedIn", 138), encoding="utf-8")
-        (OUT / f"stackoverflow-{name}.svg").write_text(button(t, "Stack Overflow", 160), encoding="utf-8")
+        write("hero", name, hero(t))
+        write("metrics", name, metrics(t, stats))
+        write("linkedin", name, button(t, "LinkedIn", 138))
+        write("stackoverflow", name, button(t, "Stack Overflow", 160))
     print(stats)
 
 
