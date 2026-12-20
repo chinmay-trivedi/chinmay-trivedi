@@ -37,13 +37,14 @@ def button(t, label, width):
 def metrics(t, stats):
     w = 1200 / len(stats)
     cells = "".join(
-        f'<text x="{w*i+w/2}" y="66" text-anchor="middle" font-family="{FONT}" font-size="52" font-weight="700" fill="{t["fg"]}">{v}</text>'
-        f'<text x="{w*i+w/2}" y="100" text-anchor="middle" font-family="{FONT}" font-size="24" fill="{t["muted"]}">{k}</text>'
-        for i, (v, k) in enumerate(stats)
+        f'<text x="{w*i+w/2}" y="60" text-anchor="middle" font-family="{FONT}" font-size="52" font-weight="700" fill="{t["fg"]}">{v}</text>'
+        f'<text x="{w*i+w/2}" y="92" text-anchor="middle" font-family="{FONT}" font-size="24" fill="{t["muted"]}">{k}</text>'
+        + (f'<text x="{w*i+w/2}" y="118" text-anchor="middle" font-family="{FONT}" font-size="18" fill="{t["muted"]}">{sub}</text>' if sub else "")
+        for i, (v, k, sub) in enumerate(stats)
     )
-    label = ", ".join(f"{v} {k}" for v, k in stats)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 130" role="img" aria-label="{label}">
-<rect width="1200" height="130" rx="12" fill="{t['bg']}" stroke="{t['line']}"/>{cells}
+    label = ", ".join(f"{v} {k} {sub}".strip() for v, k, sub in stats)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 136" role="img" aria-label="{label}">
+<rect width="1200" height="136" rx="12" fill="{t['bg']}" stroke="{t['line']}"/>{cells}
 </svg>
 """
 
@@ -52,7 +53,7 @@ def main():
     user = gh(f"users/{USER}")
     repo = gh(f"repos/{USER}/{REPO}")
     merged = gh("-X", "GET", "search/issues", "-f", f"q=repo:{USER}/{REPO} is:pr is:merged")["total_count"]
-    stats = [("15+", "years in .NET"), (str(user["public_repos"]), "public repos"), (str(merged), f"merged PRs in {REPO}"), (str(repo["stargazers_count"]), f"stars on {REPO}")]
+    stats = [("15+", "years in .NET", ""), (str(user["public_repos"]), "public repos", ""), (str(merged), "merged PRs", REPO), (str(repo["stargazers_count"]), "stars", REPO)]
     OUT.mkdir(exist_ok=True)
     for name, t in THEMES.items():
         (OUT / f"hero-{name}.svg").write_text(hero(t), encoding="utf-8")

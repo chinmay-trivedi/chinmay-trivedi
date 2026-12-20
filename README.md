@@ -15,7 +15,7 @@ I design and lead delivery of cloud-native .NET systems, and for the last while 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/metrics-light.svg">
-  <img src="./assets/metrics-light.svg" alt="15+ years in .NET, 11 public repos, 26 merged PRs in SeriLogExamples, 2 stars on SeriLogExamples" width="100%">
+  <img src="./assets/metrics-light.svg" alt="15+ years in .NET, 11 public repos, 26 merged PRs and 2 stars on SeriLogExamples" width="100%">
 </picture>
 
 <p align="center">
